@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Special One 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.8); }
+        }
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        @keyframes candle-flicker {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.9); opacity: 0.8; }
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes bounce-in {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes text-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 105, 180, 0.5), 0 0 20px rgba(255, 105, 180, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 105, 180, 0.5); }
+        }
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+        @keyframes scale-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes slide-up {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes timeline-fade-in {
+            0% { transform: translateX(-30px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes timeline-fade-in-right {
+            0% { transform: translateX(30px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            50% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(236, 72, 153, 0); }
+        }
+        @keyframes rainbow-border {
+            0% { border-color: #ff6b6b; }
+            25% { border-color: #feca57; }
+            50% { border-color: #48dbfb; }
+            75% { border-color: #ff9ff3; }
+            100% { border-color: #ff6b6b; }
+        }
+        .wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+        .scale-pulse {
+            animation: scale-pulse 3s ease-in-out infinite;
+        }
+        .slide-up {
+            animation: slide-up 1s ease forwards;
+        }
+        .rainbow-border {
+            animation: rainbow-border 3s linear infinite;
+        }
+        @keyframes star-twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        @keyframes heart-burst {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(1.5) translateY(-40px); }
+        }
+        .star-animation {
+            animation: star-twinkle 1.5s ease-in-out infinite;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        .bounce-in {
+            animation: bounce-in 1s ease forwards;
+        }
+        .text-glow {
+            animation: text-glow 2s ease-in-out infinite;
+        }
+        .float-up {
+            animation: float-up 8s linear infinite;
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ffecd2);
+            background-size: 400% 400%;
+            animation: gradient-move 15s ease infinite;
+        }
+        .heart-beat {
+            animation: heart-beat 1.5s ease-in-out infinite;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.15) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        .confetti {
+            animation: confetti-fall 3s linear forwards;
+        }
+        .candle-flame {
+            animation: candle-flicker 0.3s ease-in-out infinite;
+        }
+        .pop-in {
+            animation: pop-in 0.5s ease forwards;
+        }
+
+        .heart-tree-scene {
+            position: relative;
+            width: min(90vw, 980px);
+            height: min(72vh, 760px);
+            min-height: 540px;
+            margin: 0 auto 20px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #2d0d45 0%, #7b1d58 20%, #e56f55 48%, #f6b86a 70%, #f8d77c 100%);
+            box-shadow: 0 35px 80px rgba(69, 22, 55, 0.45);
+        }
+
+        .heart-tree-scene::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.08));
+        }
+
+        .sun-glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            right: 18%;
+            bottom: 25%;
+            background: radial-gradient(circle, rgba(255, 252, 220, 1) 0%, rgba(255, 202, 129, 0.9) 30%, rgba(255, 119, 78, 0.35) 55%, rgba(255, 119, 78, 0) 75%);
+            box-shadow: 0 0 80px rgba(255, 182, 112, 0.7);
+        }
+
+        .tree-hill {
+            position: absolute;
+            left: -6%;
+            right: -6%;
+            bottom: 16%;
+            height: 210px;
+            background: linear-gradient(180deg, rgba(94, 150, 112, 0.8), rgba(33, 82, 52, 0.9));
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleY(0.95);
+        }
+
+        .tree-water {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 24%;
+            background: linear-gradient(180deg, rgba(237, 152, 80, 0.38), rgba(51, 90, 134, 0.9) 20%, rgba(16, 38, 63, 0.95));
+            border-top: 2px solid rgba(255,255,255,0.12);
+        }
+
+        .tree-water::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 30%, rgba(255,255,255,0.12));
+        }
+
+        .tree-water::after {
+            content: "";
+            position: absolute;
+            inset: 8% 0 auto 0;
+            height: 58%;
+            background: repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 12px);
+            opacity: 0.7;
+        }
+
+        .heart-tree-container {
+            position: absolute;
+            left: 50%;
+            bottom: 88px;
+            transform: translateX(-50%);
+            width: min(76vw, 700px);
+            height: 540px;
+        }
+
+        .heart-canopy {
+            position: absolute;
+            left: 50%;
+            bottom: 150px;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 380px;
+        }
+
+        .heart-tree-trunk {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 250px;
+            background: linear-gradient(90deg, #703c1e 0%, #4b2714 26%, #2d1208 100%);
+            border-radius: 52px 52px 0 0;
+            box-shadow: inset 12px 0 18px rgba(255, 166, 95, 0.12), inset -10px 0 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .heart-tree-trunk::before,
+        .heart-tree-trunk::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 150px;
+            height: 26px;
+            background: linear-gradient(90deg, #602f1c, #2a1208);
+            border-radius: 18px;
+        }
+
+        .heart-tree-trunk::before {
+            left: -92px;
+            transform: rotate(22deg);
+        }
+
+        .heart-tree-trunk::after {
+            right: -92px;
+            transform: rotate(-22deg);
+        }
+
+        .tree-branch {
+            position: absolute;
+            background: linear-gradient(90deg, #5d2f1e 0%, #2a1208 100%);
+            border-radius: 999px;
+            box-shadow: inset 0 0 8px rgba(255,255,255,0.08);
+        }
+
+        .tree-branch.left {
+            width: 180px;
+            height: 18px;
+            left: -88px;
+            bottom: 120px;
+            transform: rotate(-26deg);
+        }
+
+        .tree-branch.right {
+            width: 180px;
+            height: 18px;
+            right: -88px;
+            bottom: 120px;
+            transform: rotate(26deg);
+        }
+
+        .tree-branch.center {
+            width: 210px;
+            height: 18px;
+            left: 50%;
+            bottom: 150px;
+            transform: translateX(-50%);
+        }
+
+        .heart-leaf {
+            position: absolute;
+            display: block;
+            border-radius: 50% 50% 0 50%;
+            background: linear-gradient(135deg, #ff7b96 0%, #f91959 30%, #b10035 100%);
+            box-shadow: inset -8px -8px 10px rgba(100, 8, 38, 0.24), 0 10px 18px rgba(255, 32, 94, 0.38);
+            animation: heart-beat 2.7s ease-in-out infinite;
+        }
+
+        .heart-leaf::before,
+        .heart-leaf::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .heart-leaf::before {
+            transform: translateX(-50%) scaleY(1.02);
+        }
+
+        .heart-leaf::after {
+            transform: translateY(-50%) scaleX(1.02);
+        }
+
+        .floating-petals {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 18px;
+            background: linear-gradient(180deg, rgba(255, 235, 239, 0.95), rgba(255, 84, 116, 0.85));
+            border-radius: 60% 0 60% 0;
+            opacity: 0.8;
+            box-shadow: 0 0 12px rgba(255, 99, 146, 0.5);
+            animation: float-up 7s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Countdown Timer Component
+        const CountdownTimer = () => {
+            const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+            
+            useEffect(() => {
+                const birthday = new Date('2026-09-11T00:00:00');
+                
+                const timer = setInterval(() => {
+                    const currentTime = new Date();
+                    const difference = birthday - currentTime;
+                    
+                    if (difference > 0) {
+                        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                        setTimeLeft({ days, hours, minutes, seconds });
+                    }
+                }, 1000);
+                return () => clearInterval(timer);
+            }, []);
+            
+            return (
+                <div className="flex flex-wrap justify-center gap-4 md:gap-8 mt-8">
+                    {[
+                        { value: timeLeft.days, label: 'Days' },
+                        { value: timeLeft.hours, label: 'Hours' },
+                        { value: timeLeft.minutes, label: 'Minutes' },
+                        { value: timeLeft.seconds, label: 'Seconds' }
+                    ].map((item, index) => (
+                        <div key={index} className="glass-effect rounded-2xl p-4 md:p-6 text-center min-w-[80px] md:min-w-[120px] pulse-glow">
+                            <div className="text-3xl md:text-5xl font-bold text-pink-600">{item.value}</div>
+                            <div className="text-sm md:text-lg text-gray-700 mt-2">{item.label}</div>
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Virtual Cake Component
+        const VirtualCake = ({ setActiveSection }) => {
+            const [candlesLit, setCandlesLit] = useState([true, true, true, true, true, true, true]);
+            const [blownOut, setBlownOut] = useState(false);
+            const [showMessage, setShowMessage] = useState(false);
+
+            const blowCandles = () => {
+                setCandlesLit([false, false, false, false, false, false, false]);
+                setBlownOut(true);
+                setShowMessage(true);
+                setTimeout(() => setBlownOut(false), 5000);
+            };
+
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-12">Make a Wish! 🎂</h2>
+                    <div className="max-w-lg mx-auto glass-effect rounded-3xl p-8 text-center">
+                        {/* Decorative Elements */}
+                        <div className="flex justify-center gap-4 mb-8">
+                            <span className="text-3xl float-animation" style={{ animationDelay: '0s' }}>🎈</span>
+                            <span className="text-3xl float-animation" style={{ animationDelay: '0.3s' }}>🎉</span>
+                            <span className="text-3xl float-animation" style={{ animationDelay: '0.6s' }}>🎊</span>
+                        </div>
+                        
+                        {/* Enhanced Cake Design */}
+                        <div className="relative mb-8">
+                            {/* Cake Base */}
+                            <div className="relative mx-auto" style={{ width: '200px', height: '150px' }}>
+                                {/* Bottom Layer */}
+                                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-pink-400 to-pink-500 rounded-b-3xl shadow-lg">
+                                    <div className="absolute top-0 left-0 right-0 h-3 bg-gradient-to-b from-pink-300 to-pink-400 rounded-t-lg" />
+                                </div>
+                                
+                                {/* Middle Layer */}
+                                <div className="absolute bottom-12 left-4 right-4 h-14 bg-gradient-to-b from-pink-300 to-pink-400 rounded-2xl shadow-md">
+                                    <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-b from-pink-200 to-pink-300 rounded-t-md" />
+                                </div>
+                                
+                                {/* Top Layer */}
+                                <div className="absolute bottom-24 left-8 right-8 h-12 bg-gradient-to-b from-pink-200 to-pink-300 rounded-xl shadow-sm">
+                                    {/* Frosting */}
+                                    <div className="absolute -top-2 left-0 right-0 h-6 bg-gradient-to-b from-white to-pink-100 rounded-t-xl" />
+                                    {/* Frosting drips */}
+                                    <div className="absolute top-4 left-2 w-2 h-4 bg-white rounded-b-full"></div>
+                                    <div className="absolute top-4 right-2 w-2 h-4 bg-white rounded-b-full"></div>
+                                    <div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-2 h-4 bg-white rounded-b-full"></div>
+                                </div>
+                                
+                                {/* Candles */}
+                                <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 flex gap-2">
+                                    {candlesLit.map((lit, index) => (
+                                        <div key={index} className="relative">
+                                            <div className="w-2 h-10 bg-gradient-to-b from-red-400 to-red-500 rounded-full shadow-md" />
+                                            {lit && (
+                                                <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-4 h-5 bg-gradient-to-t from-yellow-300 via-orange-400 to-red-500 rounded-full candle-flame shadow-lg">
+                                                    <div className="absolute top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-yellow-200 rounded-full"></div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                                
+                                {/* Cherry on top */}
+                                <div className="absolute -top-16 left-1/2 transform -translate-x-1/2 text-3xl">🍒</div>
+                            </div>
+                        </div>
+                        
+                        {/* Celebration Message */}
+                        {showMessage && (
+                            <div className="text-3xl mb-6 pop-in text-pink-600 font-bold">
+                                🎉 Happy Birthday My Love! 🎉
+                            </div>
+                        )}
+                        
+                        {/* Instructions */}
+                        {!blownOut && (
+                            <p className="text-gray-600 mb-6 slide-up">
+                                Close your eyes, make a wish, and blow out the candles! 🌟
+                            </p>
+                        )}
+                        
+                        {/* Blow Candles Button */}
+                        <button
+                            onClick={blowCandles}
+                            disabled={!candlesLit.some(lit => lit)}
+                            className={`px-10 py-4 rounded-full text-white font-bold text-lg transition-all transform hover:scale-105 ${
+                                candlesLit.some(lit => lit)
+                                    ? 'bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 pulse-glow shadow-lg'
+                                    : 'bg-gray-400 cursor-not-allowed'
+                            }`}
+                        >
+                            {candlesLit.some(lit => lit) ? '🌬️ Blow Candles' : '✨ Wish Granted!'}
+                        </button>
+                        
+                        {/* Go to Shayari Button */}
+                        <div className="mt-6">
+                            <button
+                                onClick={() => setActiveSection('Shayari')}
+                                className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-semibold transition-all pulse-glow"
+                            >
+                                💕 Go to Shayari
+                            </button>
+                        </div>
+                        
+                        {/* Decorative Stars */}
+                        <div className="flex justify-center gap-3 mt-8">
+                            <span className="text-2xl star-animation">⭐</span>
+                            <span className="text-2xl star-animation" style={{ animationDelay: '0.2s' }}>✨</span>
+                            <span className="text-2xl star-animation" style={{ animationDelay: '0.4s' }}>⭐</span>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Shayari Section
+        const ShayariSection = ({ setActiveSection }) => {
+            const shayaris = [
+                { text: "तेरे बिना ज़िंदगी अधूरी है, तेरे साथ हर पल सुहाना है 💕", date: 'दिल से' },
+                { text: "तू है मेरी धड़कन की रानी, तू है मेरी ज़िंदगी की जान 💖", date: 'प्यार में' },
+                { text: "तेरी मुस्कान में बसे हैं मेरे सपने, तेरी आँखों में है मेरा आज और कल ✨", date: 'आशाओं में' },
+                { text: "तू मेरी हर खुशी की वजह है, तू मेरी ज़िंदगी की सबसे खास बात है 🌹", date: 'खुशियों में' },
+                { text: "तेरे साथ हर लम्हा खास है, तू है मेरी दुनिया की सबसे अच्छी पहचान 💝", date: 'विश्वास में' },
+                { text: "तेरी हर बात मुझे छू लेती है, तू है मेरे दिल की सबसे गहरी बात 💗", date: 'दिल की बात' }
+            ];
+            
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-12">शायरी दिल से 💕</h2>
+                    <div className="max-w-3xl mx-auto">
+                        <div className="relative">
+                            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pink-300 to-purple-300" />
+                            
+                            {shayaris.map((shayari, index) => (
+                                <div key={index} className={`relative flex items-center mb-8 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}>
+                                    <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                                        <div className="glass-effect rounded-2xl p-6 card-hover transition-all duration-300">
+                                            <div className="text-pink-600 font-semibold mb-2">{shayari.date}</div>
+                                            <p className="text-gray-800 text-xl leading-relaxed script-font">{shayari.text}</p>
+                                        </div>
+                                    </div>
+                                    <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white" />
+                                    <div className="w-1/2" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    {/* Go to Dialogues Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Dialogues')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            💬 Go to Dialogues
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Dialogues Section
+        const DialoguesSection = ({ setActiveSection }) => {
+            const dialogues = [
+                { title: "Missing Piece", text: "You're the missing piece I've been searching for my entire life. With you, I finally feel complete and whole. Every day with you is a blessing I never knew I needed until I found you. You complete me in ways I never thought possible.", date: "पूर्णता", icon: "🧩" },
+                { title: "My Future", text: "In your eyes, I see my future unfolding beautifully. I see our life together, full of love, laughter, and endless happiness. You are my destiny, my forever, and the love of my life. With you by my side, I know everything will be perfect.", date: "भविष्य", icon: "🌟" },
+                { title: "Hello & Goodbye", text: "You're my favorite hello and the hardest goodbye. Every time we meet, my heart races with joy. And every time we part, I count the moments until we meet again. You are my addiction, my love, and my everything.", date: "विदाई", icon: "👋" },
+                { title: "Beautiful Life", text: "My life is beautiful because of you. Before you, I was just existing. But with you, I truly live. You bring color to my gray days, light to my dark nights, and love to my empty heart. You are my everything.", date: "सुंदरता", icon: "🌸" },
+                { title: "Reason I Smile", text: "You're the reason I smile every single day. Your happiness is my happiness, your joy is my joy. When you smile, the whole world lights up for me. You are my sunshine, my happiness, and my reason for living.", date: "मुस्कान", icon: "😊" },
+                { title: "Heart Skip Beat", text: "You make my heart skip a beat every time I see you. Even after all this time, I still get butterflies in my stomach. You still make me nervous in the best way possible. You still make my heart race with love.", date: "धड़कन", icon: "💓" },
+                { title: "Precious Moments", text: "Every moment with you is a treasure I cherish deeply. From our quiet moments together to our exciting adventures, every second spent with you is precious. You are my greatest treasure, my love, and my forever.", date: "खजाना", icon: "💎" },
+                { title: "My Sunshine", text: "You are my sunshine on cloudy days. When life gets tough, you're always there to brighten my world. You bring warmth to my cold days and light to my dark nights. You are my sunshine, my love.", date: "आशा", icon: "☀️" },
+                { title: "My World", text: "You make my world go round and give it meaning. Without you, my world would be empty and meaningless. But with you, everything has purpose. You are my world, my universe, and my everything.", date: "दुनिया", icon: "🌍" },
+                { title: "Happy Place", text: "You're my happy place, my safe haven. In your arms, I find peace and comfort. With you, I feel at home no matter where we are. You are my sanctuary, my safe space, and my forever home.", date: "घर", icon: "🏠" },
+                { title: "My Everything", text: "You're my everything, my reason for living. Every breath I take is for you. Every beat of my heart is for you. Every dream I have is about you. You are my everything, my love, my life.", date: "सब कुछ", icon: "💖" },
+                { title: "Extraordinary", text: "You make ordinary moments extraordinary. A simple walk with you becomes an adventure. A quiet dinner becomes a celebration. Just being with you makes everything special and magical. You are my magic, my love.", date: "असाधारण", icon: "✨" },
+                { title: "Forever Love", text: "You're my forever and always, my eternal love. I promise to love you for all of time, through every up and down, through every joy and challenge. You are my forever, my always, my eternal love.", date: "हमेशा", icon: "💝" },
+                { title: "Greatest Adventure", text: "You're my greatest adventure, my favorite journey. Life with you is the most exciting adventure I could ever imagine. Every day with you is a new chapter in our beautiful love story.", date: "सफर", icon: "🎢" },
+                { title: "Soulmate", text: "You're my soulmate, my perfect match. We complement each other in every way. You understand me like no one else does. You are my soulmate, my better half, and my perfect match.", date: "जोड़ी", icon: "💑" },
+                { title: "Dream Come True", text: "You're my dream come true, my wish granted. I never thought I could be this happy, but you proved me wrong. You are my dream come true, my wish granted, and my reality.", date: "सपना", icon: "🌈" },
+                { title: "Heart's Desire", text: "You're my heart's desire, my deepest wish. I've always wanted someone like you, and now I have you. You are my heart's desire, my deepest wish, and my true love.", date: "इच्छा", icon: "💗" }
+            ];
+            
+            const [likedDialogues, setLikedDialogues] = useState(new Set());
+            const [copiedDialogue, setCopiedDialogue] = useState(null);
+            const [savedDialogues, setSavedDialogues] = useState(new Set());
+            const [expandedCard, setExpandedCard] = useState(null);
+            
+            const toggleLike = (index) => {
+                const newLiked = new Set(likedDialogues);
+                if (newLiked.has(index)) {
+                    newLiked.delete(index);
+                } else {
+                    newLiked.add(index);
+                }
+                setLikedDialogues(newLiked);
+            };
+            
+            const toggleSave = (index) => {
+                const newSaved = new Set(savedDialogues);
+                if (newSaved.has(index)) {
+                    newSaved.delete(index);
+                } else {
+                    newSaved.add(index);
+                }
+                setSavedDialogues(newSaved);
+            };
+            
+            const copyToClipboard = (text, index) => {
+                navigator.clipboard.writeText(text);
+                setCopiedDialogue(index);
+                setTimeout(() => setCopiedDialogue(null), 2000);
+            };
+            
+            const toggleExpand = (index) => {
+                setExpandedCard(expandedCard === index ? null : index);
+            };
+            
+            const handleMouseEnter = (index) => {
+                setExpandedCard(index);
+            };
+            
+            const handleMouseLeave = () => {
+                setExpandedCard(null);
+            };
+            
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-4">Special Words For You 💕</h2>
+                    <p className="text-center text-gray-600 mb-12 text-lg "><span className="text-center text-gray-600 mb-12 text-lg font-bold">NOTE :</span> Hover or touch on cards to read dialogues. Like, save, or copy your favorites!</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                        {dialogues.map((dialogue, index) => (
+                            <div 
+                                key={index} 
+                                className="relative"
+                            >
+                                <div 
+                                    className={`glass-effect rounded-2xl p-6 transition-all duration-300 ${
+                                        expandedCard === index 
+                                            ? 'transform scale-110 z-20 shadow-2xl' 
+                                            : 'card-hover'
+                                    }`}
+                                    onMouseEnter={() => handleMouseEnter(index)}
+                                    onMouseLeave={handleMouseLeave}
+                                >
+                                    <div className="text-5xl mb-4 text-center float-animation">{dialogue.icon}</div>
+                                    <div className="text-pink-600 font-semibold text-center mb-3">{dialogue.date}</div>
+                                    
+                                    {/* Title - Always Visible */}
+                                    <div className="text-center mb-4">
+                                        <h3 className="text-xl font-bold text-gray-800">{dialogue.title}</h3>
+                                    </div>
+                                    
+                                    {/* Full Dialogue - Shows when expanded */}
+                                    <div className={`transition-all duration-300 ${expandedCard === index ? 'block' : 'hidden'}`}>
+                                        <p className="text-gray-800 text-center leading-relaxed mb-4">{dialogue.text}</p>
+                                        
+                                        {/* Action Buttons */}
+                                        <div className="flex items-center justify-center gap-3">
+                                            {/* Like Button */}
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    toggleLike(index);
+                                                }}
+                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all transform hover:scale-110 ${
+                                                    likedDialogues.has(index)
+                                                        ? 'bg-gradient-to-r from-pink-500 to-red-500 text-white shadow-lg'
+                                                        : 'bg-white/50 text-pink-600 hover:bg-pink-100'
+                                                }`}
+                                            >
+                                                {likedDialogues.has(index) ? '❤️' : '🤍'}
+                                            </button>
+                                            
+                                            {/* Save Button */}
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    toggleSave(index);
+                                                }}
+                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all transform hover:scale-110 ${
+                                                    savedDialogues.has(index)
+                                                        ? 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-lg'
+                                                        : 'bg-white/50 text-purple-600 hover:bg-purple-100'
+                                                }`}
+                                            >
+                                                {savedDialogues.has(index) ? '⭐' : '☆'}
+                                            </button>
+                                            
+                                            {/* Copy Button */}
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    copyToClipboard(dialogue.text, index);
+                                                }}
+                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all transform hover:scale-110 ${
+                                                    copiedDialogue === index
+                                                        ? 'bg-green-500 text-white shadow-lg'
+                                                        : 'bg-white/50 text-gray-600 hover:bg-gray-100'
+                                                }`}
+                                            >
+                                                {copiedDialogue === index ? '✓' : '📋'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    {/* Hover hint */}
+                                    {expandedCard !== index && (
+                                        <div className="text-center mt-4 text-sm text-gray-500">
+                                            Hover to read more
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {/* Go to Letter Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Letter')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            💌 Go to Letter
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Love Letter Component
+        const LoveLetter = ({ setActiveSection }) => {
+            const [openedLetter, setOpenedLetter] = useState(null);
+            
+            const loveLetters = [
+               
+                {
+                    name: "Your Friend",
+                    content: "From the moment I met you, I knew you were someone special. You came into my life and turned my world upside down in the most beautiful way possible. Every day with you feels like a dream come true. You understand me like no one else does, and you love me for who I am. I promise to always be there for you, to support you, and to cherish our friendship forever."
+                }, {
+                    name: "Your special person",
+                    content: "On this special day, I want you to know that you are the most precious gift in my life. Every moment with you is a treasure, and I fall more in love with you each day. You make my world beautiful, and I can't imagine my life without you. Your smile lights up my darkest days, and your laugh is the sweetest melody I've ever heard. You are my sunshine, my happiness, and my everything."
+                },
+                {
+                    name: "Your Boyfriend",
+                    content: "They say true love is hard to find, but I found it in you. You are my best friend, my confidant, my partner in crime, and the love of my life. With you, I can be myself without any fear of judgment. You make me want to be a better person every single day. Thank you for choosing me, for loving me, and for being the amazing person that you are. I love you more than words can say."
+                },
+                {
+                    name: "Your hasband",
+                    content: "Words cannot express how much you mean to me. You are the first thought in my mind when I wake up and the last thought before I sleep. You make ordinary moments extraordinary just by being there. Your kindness, your patience, your beauty - everything about you is perfect. I am so grateful to have you in my life, and I promise to spend every day making you feel as special as you make me feel."
+                }
+            ];
+
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-4">Love Letters For You 💌</h2>
+                    <p className="text-center text-gray-600 mb-12 text-lg "><span className="text-center text-gray-600 mb-12 text-lg font-bold">NOTE :</span> Click on cards to open love letters from different people</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        {loveLetters.map((letter, index) => (
+                            <div key={index} className="max-w-lg mx-auto">
+                                <div
+                                    className="glass-effect rounded-3xl p-8 cursor-pointer transition-all duration-500"
+                                    onClick={() => setOpenedLetter(openedLetter === index ? null : index)}
+                                >
+                                    {openedLetter !== index ? (
+                                        <div className="text-center">
+                                            <div className="text-6xl mb-4 float-animation">💌</div>
+                                            <p className="text-gray-700 font-medium text-lg">Click to open letter</p>
+                                            <p className="text-gray-500 text-sm mt-2">From: {letter.name}</p>
+                                        </div>
+                                    ) : (
+                                        <div className="text-center pop-in">
+                                            <div className="text-4xl mb-4">💕</div>
+                                            <p className="text-gray-800 text-xl leading-relaxed script-font mb-4 font-bold">
+                                                My Dearest,
+                                            </p>
+                                            <p className="text-gray-700 leading-relaxed text-lg mb-6">
+                                                {letter.content}
+                                            </p>
+                                            <p className="text-gray-800 text-xl leading-relaxed script-font mb-6">
+                                                {letter.name} 💖
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {/* Navigation Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Messages')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            📝 Go to Messages
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Messages Section
+        const MessagesSection = ({ setActiveSection }) => {
+            const messages = [
+                "Happy Birthday to the most special person in my life! May all your dreams come true! 🎂✨",
+                "On your special day, I want you to know how much you mean to me. You're my everything! 💖",
+                "Wishing you a day filled with love, laughter, and all the happiness in the world! 🌟",
+                "You make every day brighter just by being in it. Happy Birthday, my love! 🌈",
+                "Today celebrates the day an angel came into this world. Happy Birthday! 👼💕"
+            ];
+            
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-12">Birthday Wishes 🎂</h2>
+                    <div className="max-w-4xl mx-auto space-y-6">
+                        {messages.map((message, index) => (
+                            <div key={index} className="glass-effect rounded-2xl p-6 card-hover transition-all duration-300">
+                                <p className="text-gray-800 text-lg leading-relaxed">"{message}"</p>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {/* Navigation Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Photos')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            📸 Go to Photos
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Photo Gallery Component
+        const PhotoGallery = ({ setActiveSection }) => {
+            const photos = [
+                { id: 1, caption: "Our First Meeting", loveEmoji: "💕", placeholder: "📸", gradient: "from-pink-300 to-rose-300" },
+                { id: 2, caption: "Beautiful Memories", loveEmoji: "🌟", placeholder: "🎉", gradient: "from-purple-300 to-indigo-300" },
+                { id: 3, caption: "Best Moments Together", loveEmoji: "💖", placeholder: "💝", gradient: "from-red-300 to-pink-300" },
+                { id: 4, caption: "Forever in My Heart", loveEmoji: "❤️", placeholder: "🌹", gradient: "from-rose-300 to-pink-400" },
+                { id: 5, caption: "Precious Times", loveEmoji: "✨", placeholder: "💫", gradient: "from-amber-300 to-orange-300" },
+                { id: 6, caption: "Unforgettable Days", loveEmoji: "🦋", placeholder: "🌺", gradient: "from-teal-300 to-cyan-300" },
+                { id: 7, caption: "Sweet Moments", loveEmoji: "🍬", placeholder: "🌈", gradient: "from-violet-300 to-purple-400" },
+                { id: 8, caption: "Love Story", loveEmoji: "💑", placeholder: "💞", gradient: "from-fuchsia-300 to-pink-400" },
+                { id: 9, caption: "Happy Times", loveEmoji: "🎊", placeholder: "🎁", gradient: "from-yellow-300 to-amber-400" },
+            ];
+            
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-4">Our Beautiful Memories</h2>
+                    <p className="text-center text-gray-600 mb-12 text-lg"><span className="font-bold">NOTE:</span> Hover over photos to see love messages</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        {photos.map((photo, index) => (
+                            <div 
+                                key={photo.id} 
+                                className="glass-effect rounded-3xl p-6 card-hover transition-all duration-300 cursor-pointer transform hover:scale-105 hover:shadow-2xl group relative overflow-hidden"
+                                style={{ animationDelay: `${index * 0.1}s` }}
+                            >
+                                <div className={`aspect-square bg-gradient-to-br ${photo.gradient} rounded-2xl flex items-center justify-center text-7xl md:text-9xl shadow-inner`}>
+                                    {photo.placeholder}
+                                </div>
+                                
+                                {/* Overlay - Shows on hover */}
+                                <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                    <div className="text-6xl mb-4 animate-bounce">{photo.loveEmoji}</div>
+                                    <p className="text-gray-800 font-bold text-xl text-center">{photo.caption}</p>
+                                    <p className="text-pink-600 text-sm mt-2">Memory #{photo.id}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {/* Navigation Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Couple')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            💑 Go to Couple
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Couple Section
+        const CoupleSection = ({ setActiveSection }) => {
+            const coupleStats = [
+                { label: 'Days Together', value: '365+', icon: '💕', color: 'from-pink-500 to-rose-500' },
+                { label: 'Memories Made', value: '1000+', icon: '📸', color: 'from-purple-500 to-indigo-500' },
+                { label: 'Laughs Shared', value: '∞', icon: '😂', color: 'from-yellow-500 to-orange-500' },
+                { label: 'Love Level', value: '100%', icon: '💖', color: 'from-red-500 to-pink-500' },
+                { label: 'Dreams Shared', value: '500+', icon: '✨', color: 'from-blue-500 to-cyan-500' },
+                { label: 'Hugs Given', value: '2000+', icon: '🤗', color: 'from-green-500 to-teal-500' },
+            ];
+
+            const loveMessages = [
+                "You're my sunshine on cloudy days ☀️",
+                "Every moment with you is magical ✨",
+                "My heart beats only for you 💓",
+                "You make my world complete 🌍",
+                "Forever and always, my love 💝"
+            ];
+
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-4">Us Forever 💑</h2>
+                    <p className="text-center text-gray-600 mb-12 text-lg"><span className="font-bold">NOTE:</span> Our love story in numbers and words</p>
+                    
+                    <div className="max-w-5xl mx-auto">
+                        {/* Stats Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                            {coupleStats.map((stat, index) => (
+                                <div 
+                                    key={index} 
+                                    className="glass-effect rounded-3xl p-6 text-center card-hover transition-all duration-300 transform hover:scale-105 hover:shadow-2xl group relative overflow-hidden"
+                                >
+                                    <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+                                    <div className="text-5xl mb-3 heart-beat relative z-10">{stat.icon}</div>
+                                    <div className="text-3xl font-bold text-pink-600 relative z-10">{stat.value}</div>
+                                    <div className="text-gray-600 text-sm mt-1 relative z-10">{stat.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                        
+                        {/* Love Message Card */}
+                        <div className="glass-effect rounded-3xl p-10 text-center mb-8 relative overflow-hidden">
+                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 animate-gradient" />
+                            <div className="text-7xl mb-6 animate-bounce">💑</div>
+                            <p className="text-2xl text-gray-700 leading-relaxed mb-6 font-medium">
+                                Every moment with you is a blessing. You're my best friend, my love, and my everything. 
+                                Together, we make the perfect team, and I can't wait for all the beautiful moments ahead.
+                            </p>
+                            <div className="flex flex-wrap justify-center gap-4 mt-6">
+                                {loveMessages.map((message, index) => (
+                                    <div 
+                                        key={index} 
+                                        className="bg-gradient-to-r from-pink-100 to-purple-100 px-4 py-2 rounded-full text-sm text-gray-700 font-medium hover:scale-110 transition-transform cursor-pointer"
+                                    >
+                                        {message}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        
+                        {/* Love Meter */}
+                        <div className="glass-effect rounded-3xl p-8 text-center mb-8">
+                            <h3 className="text-2xl font-bold text-pink-700 mb-4">Our Love Meter</h3>
+                            <div className="relative h-8 bg-gray-200 rounded-full overflow-hidden mb-4">
+                                <div 
+                                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-500 via-red-500 to-pink-500 rounded-full animate-pulse"
+                                    style={{ width: '100%' }}
+                                />
+                            </div>
+                            <p className="text-3xl font-bold text-pink-600">100% Full of Love 💖</p>
+                        </div>
+                        
+                        {/* Couple Photos Section - Side Layout */}
+                        <div className="glass-effect rounded-3xl p-8">
+                            <h3 className="text-2xl font-bold text-pink-700 mb-6 text-center">Our Couple Photos 💑</h3>
+                            <div className="grid grid-cols-3 gap-6 max-w-4xl mx-auto">
+                                <div className="aspect-square w-full bg-gradient-to-br from-pink-200 to-rose-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">📸</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">💕</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Our First Photo</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-purple-200 to-indigo-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">🎉</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">🎊</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Celebration Time</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-red-200 to-pink-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">💕</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">❤️</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Love Moments</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-amber-200 to-orange-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">✨</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">🌟</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Magical Days</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-teal-200 to-cyan-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">🌸</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">🌺</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Beautiful Memories</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-violet-200 to-purple-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">💝</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">💖</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Gift of Love</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-rose-200 to-pink-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">🌹</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">🌷</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Romantic Moments</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-fuchsia-200 to-pink-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">💖</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">💗</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Sparking Love</p>
+                                    </div>
+                                </div>
+                                <div className="aspect-square w-full bg-gradient-to-br from-pink-200 to-red-200 rounded-2xl flex items-center justify-center text-5xl md:text-6xl hover:scale-105 transition-transform cursor-pointer card-hover group relative overflow-hidden">
+                                    <span className="text-5xl md:text-6xl">❤️</span>
+                                    <div className="absolute inset-0 bg-white/90 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+                                        <div className="text-6xl mb-4 animate-bounce">💕</div>
+                                        <p className="text-gray-800 font-bold text-xl text-center">Forever Love</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {/* Navigation Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Timeline')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            🌈 Go to Timeline
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Memory Timeline Component
+        const MemoryTimeline = ({ setActiveSection }) => {
+            const memories = [
+                { date: '19 Jan 2023', title: 'Eyes Contact', description: 'The moment our eyes met, something just felt different. 💕' }, 
+                { date: '11 sep 2024', title: 'Our First Msg', description: 'The first message that started our conversations, our smiles, and eventually, our love story. ❤️✨' },
+                { date: '24 APR 2026', title: 'Our First Meet', description: 'Coffee, laughs, and the start of us ☕' },
+                { date: '01 May 2026', title: 'Our First Relationship', description: 'The day friendship turned into love, and we officially became “us.” 🫶✨' },
+                { date: '10 May 2026', title: 'Our First Date', description: 'Our eyes met and everything changed 💕' },
+                { date: '10 May 2026', title: 'Our First hug', description: 'The moment everything felt a little more special. ❤️' },
+                { date: '10 May 2026', title: 'Our First Kiss', description: 'A tiny moment that became a forever memory. ✨❤️' },
+                { date: '07 july 2026', title: 'Our 7th Heaven', description: 'A little moment that became a beautiful memory we’ll always cherish. ❤️✨' },
+                { date: 'Today', title: 'The 11/9 Magic', description: 'Each day is better because of you 🌟' }
+            ];
+
+            return (
+                <section className="py-16 px-4">
+                    <h2 className="script-font text-4xl md:text-6xl text-center text-pink-700 mb-12 text-glow">Our Journey Together 🌈</h2>
+                    <div className="max-w-3xl mx-auto">
+                        <div className="relative">
+                            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pink-300 to-purple-300 rounded-full" />
+                            
+                            {memories.map((memory, index) => (
+                                <div key={index} className={`relative flex items-center mb-8 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}>
+                                    <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                                        <div 
+                                            className={`glass-effect rounded-2xl p-6 card-hover transition-all duration-300 ${
+                                                index % 2 === 0 ? 'timeline-fade-in' : 'timeline-fade-in-right'
+                                            }`}
+                                            style={{ animationDelay: `${index * 0.3}s`, animationFillMode: 'both' }}
+                                        >
+                                            <div className="text-pink-600 font-semibold mb-2">{memory.date}</div>
+                                            <h3 className="text-xl font-bold text-gray-800 mb-2">{memory.title}</h3>
+                                            <p className="text-gray-600">{memory.description}</p>
+                                        </div>
+                                    </div>
+                                    <div 
+                                        className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-pink-500 rounded-full border-4 border-white pulse-dot"
+                                        style={{ animationDelay: `${index * 0.3}s` }}
+                                    />
+                                    <div className="w-1/2" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    {/* Navigation Button */}
+                    <div className="text-center mt-12">
+                        <button
+                            onClick={() => setActiveSection('Home')}
+                            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 pulse-glow shadow-lg"
+                        >
+                            🏠 Back to Home
+                        </button>
+                    </div>
+                </section>
+            );
+        };
+
+        // Floating Hearts Animation
+        const FloatingHearts = () => {
+            const hearts = ['💕', '💖', '💗', '💝', '❤️', '💓', '💞', '💘'];
+            
+            return (
+                <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+                    {hearts.map((heart, index) => (
+                        <div
+                            key={index}
+                            className="absolute text-2xl md:text-4xl opacity-30"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
+                                animationDelay: `${Math.random() * 2}s`
+                            }}
+                        >
+                            {heart}
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Confetti Component
+        const Confetti = () => {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3', '#ff9f43'];
+            const confetti = Array.from({ length: 50 }, (_, i) => ({
+                id: i,
+                left: Math.random() * 100,
+                delay: Math.random() * 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                size: 5 + Math.random() * 10
+            }));
+
+            return (
+                <div className="fixed inset-0 pointer-events-none z-40">
+                    {confetti.map((c) => (
+                        <div
+                            key={c.id}
+                            className="confetti absolute rounded-full"
+                            style={{
+                                left: `${c.left}%`,
+                                width: `${c.size}px`,
+                                height: `${c.size}px`,
+                                backgroundColor: c.color,
+                                animationDelay: `${c.delay}s`
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        };
+
+        // Surprise Modal Component
+        const SurpriseModal = () => {
+            const [showModal, setShowModal] = useState(false);
+
+            useEffect(() => {
+                const timer = setTimeout(() => setShowModal(true), 5000);
+                return () => clearTimeout(timer);
+            }, []);
+
+            if (!showModal) return null;
+
+            return (
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                    <div className="glass-effect rounded-3xl p-8 max-w-md w-full text-center pop-in">
+                        <div className="text-6xl mb-4 heart-beat">🎁</div>
+                        <h2 className="script-font text-3xl text-pink-700 mb-4">A Surprise For You!</h2>
+                        <p className="text-gray-700 mb-6">
+                            This entire website was created with all my love, just for you. 
+                            Every section, every word, every animation - it's all for my special one. 💖
+                        </p>
+                        <button
+                            onClick={() => setShowModal(false)}
+                            className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-semibold transition-all"
+                        >
+                            Thank You! 💕
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+
+        // Navigation Component
+        const Navigation = ({ activeSection, setActiveSection }) => {
+            const sections = ['Home', 'Cake', 'Shayari', 'Dialogues', 'Letter', 'Messages', 'Photos', 'Couple', 'Timeline'];
+            
+            return (
+                <nav className="fixed top-0 left-0 right-0 z-50 glass-effect py-4 px-6">
+                    <div className="max-w-6xl mx-auto flex flex-wrap justify-center gap-2 md:gap-4">
+                        {sections.map((section) => (
+                            <button
+                                key={section}
+                                onClick={() => setActiveSection(section)}
+                                className={`px-3 py-2 md:px-4 md:py-2 rounded-full text-sm md:text-base transition-all ${
+                                    activeSection === section 
+                                        ? 'bg-pink-500 text-white' 
+                                        : 'bg-white/50 text-gray-700 hover:bg-pink-200'
+                                }`}
+                            >
+                                {section}
+                            </button>
+                        ))}
+                    </div>
+                </nav>
+            );
+        };
+
+        // Hero Section Component
+        const HeroSection = ({ setActiveSection }) => {
+            return (
+                <section className="min-h-screen flex flex-col items-center justify-center px-4 py-16 relative">
+                    <div className="text-center max-w-4xl">
+                        {/* Title and Heart Side by Side */}
+                        <div className="flex items-center justify-center gap-4 mb-6 slide-up">
+                            {/* Main Heart with Wave Animation */}
+                            <div className="text-6xl md:text-8xl wave">💖</div>
+                            
+                            {/* Title with Scale Pulse */}
+                            <h1 className="script-font text-5xl md:text-7xl lg:text-8xl text-pink-700 scale-pulse">
+                                Happy Birthday To
+                            </h1>
+                        </div>
+                        
+                        {/* Subtitle with Slide Up */}
+                        <h2 className="text-2xl md:text-4xl text-gray-700 mb-8 slide-up" style={{ animationDelay: '0.2s' }}>
+                            My Sweetheart <span className="text-pink-600 font-medium text-xl md:text-3xl" style={{ fontFamily: 'cursive', letterSpacing: '2px' }}>(Bansuuu)</span>💕
+                        </h2>
+                        
+                        {/* Description */}
+                        <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto slide-up" style={{ animationDelay: '0.4s' }}>
+                            Counting down the days until your special day! This website is made with all my love, just for you. 
+                            You're the most amazing person in my life, and I want to make your birthday unforgettable! 🌟
+                        </p>
+                        
+                        {/* Countdown Label */}
+                        <div className="text-pink-600 font-semibold mb-4 text-xl slide-up" style={{ animationDelay: '0.6s' }}>
+                            Time Until Your Birthday:
+                        </div>
+                        
+                        {/* Countdown Timer with Rainbow Border */}
+                        <div className="slide-up" style={{ animationDelay: '0.8s' }}>
+                            <div className="inline-block p-1 rounded-2xl rainbow-border">
+                                <CountdownTimer />
+                            </div>
+                        </div>
+                        
+                        {/* Go to Cake Button */}
+                        <div className="slide-up mt-8" style={{ animationDelay: '1s' }}>
+                            <button
+                                onClick={() => setActiveSection('Cake')}
+                                className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all pulse-glow"
+                            >
+                                🎂 Go to Cake Page
+                            </button>
+                        </div>
+                        
+                        {/* Decorative Hearts */}
+                        <div className="flex justify-center gap-6 mt-12 slide-up" style={{ animationDelay: '1.2s' }}>
+                            <span className="text-4xl heart-beat">💕</span>
+                            <span className="text-4xl heart-beat" style={{ animationDelay: '0.3s' }}>💖</span>
+                            <span className="text-4xl heart-beat" style={{ animationDelay: '0.6s' }}>💗</span>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            const [activeSection, setActiveSection] = useState('Home');
+            
+            // Scroll to top when section changes
+            useEffect(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, [activeSection]);
+            
+            // Back button handler
+            const handleBack = () => {
+                const sections = ['Home', 'Cake', 'Shayari', 'Dialogues', 'Letter', 'Messages', 'Photos', 'Couple', 'Timeline'];
+                const currentIndex = sections.indexOf(activeSection);
+                if (currentIndex > 0) {
+                    setActiveSection(sections[currentIndex - 1]);
+                } else {
+                    setActiveSection('Home');
+                }
+            };
+            
+            const renderSection = () => {
+                switch(activeSection) {
+                    case 'Home': return <HeroSection setActiveSection={setActiveSection} />;
+                    case 'Cake': return <VirtualCake setActiveSection={setActiveSection} />;
+                    case 'Shayari': return <ShayariSection setActiveSection={setActiveSection} />;
+                    case 'Dialogues': return <DialoguesSection setActiveSection={setActiveSection} />;
+                    case 'Letter': return <LoveLetter setActiveSection={setActiveSection} />;
+                    case 'Messages': return <MessagesSection setActiveSection={setActiveSection} />;
+                    case 'Photos': return <PhotoGallery setActiveSection={setActiveSection} />;
+                    case 'Couple': return <CoupleSection setActiveSection={setActiveSection} />;
+                    case 'Timeline': return <MemoryTimeline setActiveSection={setActiveSection} />;
+                    default: return <HeroSection setActiveSection={setActiveSection} />;
+                }
+            };
+            
+            return (
+                <div className="min-h-screen relative">
+                    <FloatingHearts />
+                    <Confetti />
+                    <SurpriseModal />
+                    
+                    {/* Back Button - Top Left */}
+                    {activeSection !== 'Home' && (
+                        <button
+                            onClick={handleBack}
+                            className="fixed top-4 left-4 z-50 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-4 py-2 rounded-full font-semibold text-sm transition-all transform hover:scale-105 shadow-lg"
+                        >
+                            ← Back
+                        </button>
+                    )}
+                    
+                    <main className="pb-20 relative z-15">
+                        {renderSection()}
+                    </main>
+                    <footer className="text-center py-8 relative z-10">
+                        <p className="text-gray-700 script-font text-xl">Made with 💕 for My Special One</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
